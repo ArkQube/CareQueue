@@ -43,3 +43,36 @@ Offline Android app for managing a clinic patient queue using **Kotlin**, **Jetp
 - `navigation/` — `NavRoutes.kt` (`Queue`, `Register`, `PatientDetail`), `NavGraph.kt` (`Scaffold` + `NavigationBar` + `NavHost`)
 - `screens/` — `QueueListScreen.kt`, `RegisterPatientScreen.kt`, `PatientDetailScreen.kt`
 - `MainActivity.kt` — App entry point
+
+---
+
+<details>
+<summary>App Name / Project Rename Instructions (CareQueue → ClinicQueue)</summary>
+
+### What to Replace
+
+| File | Current Value | Replace With |
+|---|---|---|
+| `app/src/main/res/values/strings.xml` | `<string name="app_name">CareQueue</string>` | `<string name="app_name">ClinicQueue</string>` |
+| `settings.gradle.kts` *(optional)* | `rootProject.name = "CareQueue"` | `rootProject.name = "ClinicQueue"` |
+| `app/src/main/res/values/themes.xml` *(optional)* | `Theme.CareQueue` | `Theme.ClinicQueue` |
+| `app/src/main/AndroidManifest.xml` *(optional)* | `android:theme="@style/Theme.CareQueue"` | `android:theme="@style/Theme.ClinicQueue"` |
+
+### One-Shot Command (PowerShell — run inside `CareQueue` folder)
+```powershell
+(Get-Content app/src/main/res/values/strings.xml) -replace 'CareQueue', 'ClinicQueue' | Set-Content app/src/main/res/values/strings.xml
+(Get-Content settings.gradle.kts) -replace 'CareQueue', 'ClinicQueue' | Set-Content settings.gradle.kts
+(Get-Content app/src/main/res/values/themes.xml) -replace 'Theme.CareQueue', 'Theme.ClinicQueue' | Set-Content app/src/main/res/values/themes.xml
+(Get-Content app/src/main/AndroidManifest.xml) -replace 'Theme.CareQueue', 'Theme.ClinicQueue' | Set-Content app/src/main/AndroidManifest.xml
+.\gradlew.bat assembleDebug
+```
+
+### One-Shot Command (macOS / Linux — run inside `CareQueue` folder)
+```bash
+sed -i 's/CareQueue/ClinicQueue/g' app/src/main/res/values/strings.xml settings.gradle.kts app/src/main/res/values/themes.xml app/src/main/AndroidManifest.xml
+./gradlew assembleDebug
+```
+
+After running the command, click **Sync Now** in Android Studio and **Run (`▶`)**.
+
+</details>
